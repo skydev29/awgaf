@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_awqaf_committee_decision_search" model="ir.ui.view">
+        <field name="name">awqaf.committee.decision.search</field>
+        <field name="model">awqaf.committee.decision</field>
+        <field name="arch" type="xml">
+            <search string="بحث القرارات">
+                <field name="name"/>
+                <field name="committee_id"/>
+                <field name="meeting_id"/>
+                <filter string="مسودة" name="state_draft" domain="[('state','=','draft')]"/>
+                <filter string="معتمدة" name="state_approved" domain="[('state','=','approved')]"/>
+                <filter string="مرفوضة" name="state_rejected" domain="[('state','=','rejected')]"/>
+                <group expand="0" string="التجميع">
+                    <filter string="حسب اللجنة" name="grp_committee" context="{'group_by':'committee_id'}"/>
+                    <filter string="حسب الاجتماع" name="grp_meeting" context="{'group_by':'meeting_id'}"/>
+                    <filter string="حسب الحالة" name="grp_state" context="{'group_by':'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_awqaf_committee_decision_tree" model="ir.ui.view">
+        <field name="name">awqaf.committee.decision.tree</field>
+        <field name="model">awqaf.committee.decision</field>
+        <field name="arch" type="xml">
+            <tree string="القرارات">
+                <field name="name"/>
+                <field name="committee_id"/>
+                <field name="meeting_id" optional="show"/>
+                <field name="state" widget="statusbar"/>
+                <field name="yes_count" optional="show"/>
+                <field name="no_count" optional="show"/>
+                <field name="abstain_count" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_awqaf_committee_decision_form" model="ir.ui.view">
+    <field name="name">awqaf.committee.decision.form</field>
+    <field name="model">awqaf.committee.decision</field>
+    <field name="arch" type="xml">
+        <form string="قرار لجنة">
+            <sheet>
+                <header>
+                    <button name="action_approve" string="اعتماد" type="object"
+                            class="btn-primary"
+                            attrs="{'invisible': [('state','!=','draft')]}"/>
+                    <button name="action_reject" string="رفض" type="object"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('state','!=','draft')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,rejected"/>
+                </header>
+
+                <!-- مهم: إعادة الحقول الأساسية وإبقاء committee_id موجودًا قبل التصويت -->
+                <group>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="committee_id" required="1"/>
+                        <field name="meeting_id" domain="[('committee_id', '=', committee_id)]"/>
+                        <field name="waqf_id" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="attachment_ids" widget="many2many_binary"/>
+                    </group>
+                </group>
+
+                <group>
+                    <field name="description" placeholder="تفاصيل القرار..."/>
+                </group>
+
+                <notebook>
+                    <page string="التصويت">
+                        <group>
+                            <group>
+                                <field name="yes_count" readonly="1"/>
+                                <field name="no_count" readonly="1"/>
+                                <field name="abstain_count" readonly="1"/>
+                            </group>
+                        </group>
+
+                        <!-- سياق إنشاء التصويت يمرّر decision واللجنة -->
+                        <field name="vote_ids"
+                               context="{'default_decision_id': active_id, 'default_committee_id': committee_id}">
+                            <tree string="الأصوات" editable="bottom">
+                                <!-- مهم: committee_id داخل نفس sub-view قبل member_id -->
+                                <field name="committee_id" invisible="1"/>
+                                <field name="member_id"/>
+                                <field name="vote"/>
+                                <field name="note" optional="show"/>
+                            </tree>
+                            <form string="تصويت">
+                                <group>
+                                    <!-- مهم: committee_id قبل member_id -->
+                                    <field name="committee_id" invisible="1"/>
+                                    <field name="member_id"/>
+                                    <field name="vote"/>
+                                    <field name="note"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+                </notebook>
+            </sheet>
+
+            <div class="oe_chatter">
+                <field name="message_follower_ids" widget="mail_followers"/>
+                <field name="activity_ids" widget="mail_activity"/>
+                <field name="message_ids" widget="mail_thread"/>
+            </div>
+        </form>
+    </field>
+</record>
+
+
+    <record id="action_awqaf_committee_decision" model="ir.actions.act_window">
+        <field name="name">القرارات</field>
+        <field name="res_model">awqaf.committee.decision</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_awqaf_committee_decision_search"/>
+    </record>
+
+</odoo>

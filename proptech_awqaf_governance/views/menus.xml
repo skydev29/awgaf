@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_awqaf_root" name="حوكمة الأوقاف" sequence="10"/>
+
+    <menuitem id="menu_awqaf_committee" name="اللجان"
+              parent="menu_awqaf_root" action="action_awqaf_committee" sequence="10"/>
+
+    <menuitem id="menu_awqaf_committee_meeting" name="الاجتماعات"
+              parent="menu_awqaf_root" action="action_awqaf_committee_meeting" sequence="20"/>
+
+    <menuitem id="menu_awqaf_committee_decision" name="القرارات"
+              parent="menu_awqaf_root" action="action_awqaf_committee_decision" sequence="30"/>
+</odoo>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_awqaf_committee_meeting_search" model="ir.ui.view">
+        <field name="name">awqaf.committee.meeting.search</field>
+        <field name="model">awqaf.committee.meeting</field>
+        <field name="arch" type="xml">
+            <search string="بحث الاجتماعات">
+                <field name="name"/>
+                <field name="committee_id"/>
+                <field name="waqf_id"/>
+                <!-- <filter string="النصاب مكتمل" name="q_ok" domain="[('quorum_ok','=',True)]"/> -->
+                <group expand="0" string="التجميع">
+                    <filter string="حسب اللجنة" name="grp_committee" context="{'group_by':'committee_id'}"/>
+                    <filter string="حسب الوقف" name="grp_waqf" context="{'group_by':'waqf_id'}"/>
+                    <filter string="حسب التاريخ" name="grp_date" context="{'group_by':'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_awqaf_committee_meeting_tree" model="ir.ui.view">
+        <field name="name">awqaf.committee.meeting.tree</field>
+        <field name="model">awqaf.committee.meeting</field>
+        <field name="arch" type="xml">
+            <tree string="الاجتماعات">
+                <field name="name"/>
+                <field name="committee_id"/>
+                <field name="date"/>
+                <field name="location" optional="show"/>
+                <field name="waqf_id" optional="hide"/>
+                <field name="quorum_ok" widget="boolean_button" options="{'terminology': 'status'}" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_awqaf_committee_meeting_form" model="ir.ui.view">
+        <field name="name">awqaf.committee.meeting.form</field>
+        <field name="model">awqaf.committee.meeting</field>
+        <field name="arch" type="xml">
+            <form string="اجتماع لجنة">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="committee_id" required="1"/>
+                            <field name="waqf_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date" required="1"/>
+                            <field name="location"/>
+                            <field name="quorum_ok" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="agenda" placeholder="اكتب جدول الأعمال..."/>
+                    </group>
+                    <notebook>
+                     <page string="الحضور">
+                        <field name="attendee_ids" context="{'default_committee_id': committee_id}">
+                            <!-- ملاحظة: نحن نعرض حقول من نموذج awqaf.committee.member نفسه -->
+                            <tree string="الحضور" editable="bottom">
+                                <field name="partner_id"/>
+                                <field name="role" optional="show"/>
+                                <field name="active" optional="show"/>
+                            </tree>
+                            <form string="حضور">
+                                <group>
+                                    <field name="partner_id"/>
+                                    <field name="role"/>
+                                    <field name="active"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+
+                        <page string="القرارات">
+
+
+                            <field name="decision_ids" context="{'default_committee_id': committee_id, 'default_meeting_id': active_id}">
+    <tree string="قرارات الاجتماع" editable="bottom">
+        <field name="name" readonly="1"/>
+        <field name="state" widget="statusbar"/>
+        <field name="description" optional="hide"/>
+    </tree>
+    <form string="قرار لجنة">
+        <sheet>
+            <header>
+                <button name="action_approve" string="اعتماد" type="object"
+                        class="btn-primary" attrs="{'invisible': [('state','!=','draft')]}"/>
+                <button name="action_reject" string="رفض" type="object"
+                        class="btn-secondary" attrs="{'invisible': [('state','!=','draft')]}"/>
+                <field name="state" widget="statusbar" statusbar_visible="draft,approved,rejected"/>
+            </header>
+
+            <group>
+                <group>
+                    <field name="name" readonly="1"/>
+                    <field name="committee_id" required="1"/>
+                    <field name="meeting_id"/>
+                    <field name="waqf_id" readonly="1"/>
+                </group>
+                <group>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                </group>
+            </group>
+
+            <group>
+                <field name="description" placeholder="تفاصيل القرار..."/>
+            </group>
+
+            <notebook>
+                <page string="التصويت">
+                    <group>
+                        <group>
+                            <field name="yes_count" readonly="1"/>
+                            <field name="no_count" readonly="1"/>
+                            <field name="abstain_count" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <field name="vote_ids" context="{'default_decision_id': active_id, 'default_committee_id': committee_id}">
+                        <tree string="الأصوات" editable="bottom">
+                            <!-- مهم: توفير الحقل الذي يعتمد عليه domain داخل نفس الـsub-view -->
+                            <field name="committee_id" invisible="1"/>
+                            <field name="member_id"/>
+                            <field name="vote"/>
+                            <field name="note" optional="show"/>
+                        </tree>
+                        <form string="تصويت">
+                            <group>
+                                <!-- مهم: committee_id قبل member_id -->
+                                <field name="committee_id" invisible="1"/>
+                                <field name="member_id"/>
+                                <field name="vote"/>
+                                <field name="note"/>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </notebook>
+
+            <div class="oe_chatter">
+                <field name="message_follower_ids" widget="mail_followers"/>
+                <field name="activity_ids" widget="mail_activity"/>
+                <field name="message_ids" widget="mail_thread"/>
+            </div>
+        </sheet>
+    </form>
+</field>
+
+                          
+
+
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_awqaf_committee_meeting" model="ir.actions.act_window">
+        <field name="name">الاجتماعات</field>
+        <field name="res_model">awqaf.committee.meeting</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_awqaf_committee_meeting_search"/>
+    </record>
+
+</odoo>

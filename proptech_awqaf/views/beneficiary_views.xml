@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- TREE -->
+  <record id="view_awqaf_beneficiary_tree" model="ir.ui.view">
+    <field name="name">awqaf.beneficiary.tree</field>
+    <field name="model">awqaf.beneficiary</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="partner_id"/>
+        <field name="waqf_id"/>
+        <field name="program_id"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- SEARCH -->
+<record id="view_awqaf_beneficiary_search" model="ir.ui.view">
+  <field name="name">awqaf.beneficiary.search</field>
+  <field name="model">awqaf.beneficiary</field>
+  <field name="arch" type="xml">
+    <search string="المستفيدون">
+      <!-- بحث نصي بالاسم عبر partner -->
+      <field name="partner_id" string="المستفيد"
+             filter_domain="[('partner_id.name','ilike',self)]"/>
+
+      <!-- فلاتر حسب نوع الوقف -->
+      <filter string="وقف ذري" name="benef_dhurri" domain="[('waqf_id.waqf_type','=','dhurri')]"/>
+      <filter string="وقف عام"  name="benef_aam"   domain="[('waqf_id.waqf_type','=','aam')]"/>
+      <filter string="البرنامج" name="group_program" context="{'group_by':'program_id'}"/>
+
+
+      <separator/>
+
+      <!-- Group By -->
+      <group expand="0" string="تجميع">
+        <filter string="بالوقف"     name="grp_waqf"     context="{'group_by':'waqf_id'}"/>
+        <filter string="بالبرنامج"  name="grp_program"  context="{'group_by':'program_id'}"/>
+      </group>
+
+      <!-- Search Panel -->
+      <searchpanel>
+        <field name="waqf_id"/>
+        <field name="program_id"/>
+      </searchpanel>
+    </search>
+  </field>
+</record>
+
+
+  <!-- FORM -->
+
+<record id="view_awqaf_beneficiary_form" model="ir.ui.view">
+  <field name="name">awqaf.beneficiary.form</field>
+  <field name="model">awqaf.beneficiary</field>
+  <field name="arch" type="xml">
+    <form string="مستفيد">
+      <sheet>
+        <group>
+          <field name="waqf_id" options="{'no_open': False}"/>
+          <field name="waqf_program_id" options="{'no_open': False}"
+                 domain="[('waqf_id','=', waqf_id), ('active','=', True)]"/>
+          <field name="program_id" readonly="1"/> <!-- للعرض فقط -->
+        </group>
+        <group>
+          <field name="allowed_partner_ids" invisible="1"/>
+          <field name="partner_id" options="{'no_open': False}"
+                 domain="[('id','in', allowed_partner_ids)]"/>
+        </group>
+        <group string="ملاحظات">
+          <field name="notes"/>
+        </group>
+      </sheet>
+    </form>
+  </field>
+</record>
+
+</odoo>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Root -->
+  <menuitem id="menu_awqaf_root" name="إدارة الأوقاف" sequence="10"/>
+
+  <!-- Children -->
+  <menuitem id="menu_awqaf_waqf" name="الأوقاف" parent="menu_awqaf_root" sequence="10"/>
+  <menuitem id="menu_awqaf_asset" name="الأصول الوقفية" parent="menu_awqaf_root" sequence="20"/>
+  <menuitem id="menu_awqaf_benef" name="المستفيدون" parent="menu_awqaf_root" sequence="30"/>
+
+  <!-- Actions -->
+  <record id="action_awqaf_waqf" model="ir.actions.act_window">
+    <field name="name">الأوقاف</field>
+    <field name="res_model">awqaf.waqf</field>
+    <field name="view_mode">tree,form</field>
+    <field name="search_view_id" ref="view_awqaf_waqf_search"/>
+  </record>
+  <menuitem id="menu_awqaf_waqf_action" parent="menu_awqaf_waqf" action="action_awqaf_waqf"/>
+
+  <record id="action_awqaf_asset" model="ir.actions.act_window">
+    <field name="name">الأصول الوقفية</field>
+    <field name="res_model">awqaf.asset</field>
+    <field name="view_mode">tree,form</field>
+    <field name="search_view_id" ref="view_awqaf_asset_search"/>
+  </record>
+  <menuitem id="menu_awqaf_asset_action" parent="menu_awqaf_asset" action="action_awqaf_asset"/>
+
+  <record id="action_awqaf_benef" model="ir.actions.act_window">
+    <field name="name">المستفيدون</field>
+    <field name="res_model">awqaf.beneficiary</field>
+    <field name="view_mode">tree,form</field>
+    <field name="search_view_id" ref="view_awqaf_beneficiary_search"/>
+  </record>
+  <menuitem id="menu_awqaf_benef_action" parent="menu_awqaf_benef" action="action_awqaf_benef"/>
+
+   <menuitem id="menu_awqaf_program_catalog" name="البرامج الوقفية"
+            parent="menu_awqaf_root" sequence="22"
+            action="action_awqaf_program_catalog"/>
+
+  <menuitem id="menu_awqaf_waqf_program" name="توزيعات الوقف"
+            parent="menu_awqaf_root" sequence="25"
+            action="action_awqaf_waqf_program"/>
+</odoo>

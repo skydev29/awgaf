@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_awqaf_committee_search" model="ir.ui.view">
+        <field name="name">awqaf.committee.search</field>
+        <field name="model">awqaf.committee</field>
+        <field name="arch" type="xml">
+            <search string="بحث اللجان">
+                <field name="name"/>
+                <field name="waqf_id"/>
+                <field name="chair_partner_id"/>
+                <filter string="نشط" name="active" domain="[('active','=',True)]"/>
+                <filter string="غير نشط" name="inactive" domain="[('active','=',False)]"/>
+                <group expand="0" string="التجميع">
+                    <filter string="حسب الوقف" name="grp_waqf" context="{'group_by':'waqf_id'}"/>
+                    <filter string="حسب الرئيس" name="grp_chair" context="{'group_by':'chair_partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_awqaf_committee_tree" model="ir.ui.view">
+        <field name="name">awqaf.committee.tree</field>
+        <field name="model">awqaf.committee</field>
+        <field name="arch" type="xml">
+            <tree string="اللجان" create="1" delete="1">
+                <field name="display_name"/>
+                <field name="waqf_id"/>
+                <field name="chair_partner_id" optional="show"/>
+                <field name="quorum" optional="show"/>
+                <field name="start_date" optional="hide"/>
+                <field name="end_date" optional="hide"/>
+                <field name="active" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_awqaf_committee_member_tree" model="ir.ui.view">
+        <field name="name">awqaf.committee.member.tree</field>
+        <field name="model">awqaf.committee.member</field>
+        <field name="arch" type="xml">
+            <tree string="أعضاء اللجنة" editable="bottom">
+                <field name="partner_id" required="1"/>
+                <field name="role" required="1"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="active"/>
+                <field name="notes" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_awqaf_committee_member_form" model="ir.ui.view">
+        <field name="name">awqaf.committee.member.form</field>
+        <field name="model">awqaf.committee.member</field>
+        <field name="arch" type="xml">
+            <form string="عضو لجنة">
+                <sheet>
+                    <group>
+                        <field name="committee_id" readonly="1" context="{'default_committee_id': active_id}"/>
+                        <field name="partner_id" required="1"/>
+                        <field name="role" required="1"/>
+                    </group>
+                    <group>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_awqaf_committee_form" model="ir.ui.view">
+    <field name="name">awqaf.committee.form</field>
+    <field name="model">awqaf.committee</field>
+    <field name="arch" type="xml">
+        <form string="لجنة الوقف">
+            <header>
+                <button name="toggle_active" type="object" string="أرشفة/تنشيط" class="btn-secondary"/>
+            </header>
+            <sheet>
+                <h1><field name="display_name" readonly="1"/></h1>
+                <group>
+                    <group>
+                        <field name="name" required="1"/>
+                        <field name="waqf_id" required="1"/>
+                        <field name="chair_partner_id" readonly="1"/>
+                        <field name="quorum"/>
+                    </group>
+                    <group>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="active"/>
+                    </group>
+                </group>
+
+                <notebook>
+                    <page string="الأعضاء">
+                        <field name="member_ids" context="{'default_committee_id': active_id}">
+                            <tree string="أعضاء اللجنة" editable="bottom">
+                                <field name="partner_id" required="1"/>
+                                <field name="role" required="1"/>
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                                <field name="active"/>
+                                <field name="notes" optional="hide"/>
+                            </tree>
+                            <form string="عضو لجنة" create="1">
+                                <group>
+                                    <field name="committee_id" readonly="1"/>
+                                    <field name="partner_id" required="1"/>
+                                    <field name="role" required="1"/>
+                                </group>
+                                <group>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="active"/>
+                                </group>
+                                <group>
+                                    <field name="notes"/>
+                                </group>
+                            </form>
+                        </field>
+                    </page>
+
+                    <!-- بدّل "الحضور" بصفحة الاجتماعات -->
+                    <page string="الاجتماعات">
+                        <button type="action" class="oe_stat_button"
+                                name="%(action_awqaf_committee_meeting)d"
+                                icon="fa-calendar"
+                                string="فتح الاجتماعات"
+                                context="{'search_default_committee_id': active_id}"/>
+                        <field name="meeting_ids" context="{'default_committee_id': active_id}" nolabel="1">
+                            <tree string="الاجتماعات" create="0" delete="0">
+                                <field name="name"/>
+                                <field name="date"/>
+                                <field name="location"/>
+                            </tree>
+                        </field>
+                    </page>
+
+                    <page string="القرارات">
+                        <button type="action" class="oe_stat_button"
+                                name="%(action_awqaf_committee_decision)d"
+                                icon="fa-gavel"
+                                string="فتح القرارات"
+                                context="{'search_default_committee_id': active_id}"/>
+                    </page>
+                </notebook>
+            </sheet>
+
+            <div class="oe_chatter">
+                <field name="message_follower_ids" widget="mail_followers"/>
+                <field name="activity_ids" widget="mail_activity"/>
+                <field name="message_ids" widget="mail_thread"/>
+            </div>
+        </form>
+    </field>
+</record>
+
+
+    <record id="action_awqaf_committee" model="ir.actions.act_window">
+        <field name="name">اللجان</field>
+        <field name="res_model">awqaf.committee</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_awqaf_committee_search"/>
+    </record>
+
+</odoo>

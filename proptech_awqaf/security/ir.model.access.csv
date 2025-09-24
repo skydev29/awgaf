@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+awqaf_user_waqf,awqaf_user_waqf,model_awqaf_waqf,proptech_awqaf.group_awqaf_user,1,1,1,0
+awqaf_mgr_waqf,awqaf_mgr_waqf,model_awqaf_waqf,proptech_awqaf.group_awqaf_manager,1,1,1,1
+awqaf_user_asset,awqaf_user_asset,model_awqaf_asset,proptech_awqaf.group_awqaf_user,1,1,1,0
+awqaf_mgr_asset,awqaf_mgr_asset,model_awqaf_asset,proptech_awqaf.group_awqaf_manager,1,1,1,1
+awqaf_user_benef,awqaf_user_benef,model_awqaf_beneficiary,proptech_awqaf.group_awqaf_user,1,1,1,0
+awqaf_mgr_benef,awqaf_mgr_benef,model_awqaf_beneficiary,proptech_awqaf.group_awqaf_manager,1,1,1,1
+awqaf_user_program_catalog,awqaf_user_program_catalog,model_awqaf_program,proptech_awqaf.group_awqaf_user,1,1,1,0
+awqaf_mgr_program_catalog,awqaf_mgr_program_catalog,model_awqaf_program,proptech_awqaf.group_awqaf_manager,1,1,1,1
+awqaf_user_waqf_program,awqaf_user_waqf_program,model_awqaf_waqf_program,proptech_awqaf.group_awqaf_user,1,1,1,0
+awqaf_mgr_waqf_program,awqaf_mgr_waqf_program,model_awqaf_waqf_program,proptech_awqaf.group_awqaf_manager,1,1,1,1

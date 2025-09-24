@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- TREE -->
+  <record id="view_awqaf_program_catalog_tree" model="ir.ui.view">
+    <field name="name">awqaf.program.catalog.tree</field>
+    <field name="model">awqaf.program</field>
+    <field name="arch" type="xml">
+      <tree editable="bottom">
+        <field name="code"/>
+        <field name="name"/>
+        <field name="description"/>
+        <field name="active"/>
+      </tree>
+    </field>
+  </record>
+
+  <!-- FORM -->
+  <record id="view_awqaf_program_catalog_form" model="ir.ui.view">
+    <field name="name">awqaf.program.catalog.form</field>
+    <field name="model">awqaf.program</field>
+    <field name="arch" type="xml">
+      <form string="برنامج وقفي">
+        <sheet>
+          <group>
+            <field name="code"/>
+            <field name="name"/>
+            <field name="active"/>
+          </group>
+          <notebook>
+            <page string="الوصف">
+              <field name="description" widget="text"/>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <!-- SEARCH -->
+  <record id="view_awqaf_program_catalog_search" model="ir.ui.view">
+    <field name="name">awqaf.program.catalog.search</field>
+    <field name="model">awqaf.program</field>
+    <field name="arch" type="xml">
+      <search string="البحث في البرامج">
+        <field name="name"/>
+        <field name="code"/>
+        <filter string="نشط" name="filter_active" domain="[('active','=',True)]"/>
+        <filter string="غير نشط" name="filter_inactive" domain="[('active','=',False)]"/>
+        <group expand="0" string="Group By">
+          <filter string="الحالة" name="group_active" context="{'group_by':'active'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <!-- ACTION + MENU -->
+  <record id="action_awqaf_program_catalog" model="ir.actions.act_window">
+    <field name="name">قاموس البرامج الوقفية</field>
+    <field name="res_model">awqaf.program</field>
+    <field name="view_mode">tree,form</field>
+    <field name="search_view_id" ref="view_awqaf_program_catalog_search"/>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        أنشئ أول برنامج وقفي هنا.
+      </p>
+    </field>
+  </record>
+
+ 
+</odoo>

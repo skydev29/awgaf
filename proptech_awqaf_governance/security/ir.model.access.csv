@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_awqaf_committee,awqaf.committee,model_awqaf_committee,,1,1,1,1
+access_awqaf_committee_member,awqaf.committee.member,model_awqaf_committee_member,,1,1,1,1
+access_awqaf_committee_meeting,awqaf.committee.meeting,model_awqaf_committee_meeting,,1,1,1,1
+access_awqaf_committee_decision,awqaf.committee.decision,model_awqaf_committee_decision,,1,1,1,1
+access_awqaf_decision_vote,awqaf.decision.vote,model_awqaf_decision_vote,,1,1,1,1
